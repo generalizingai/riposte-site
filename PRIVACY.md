@@ -1,16 +1,21 @@
 # Riposte Privacy Policy
 
-**Effective date:** 29 August 2026
+**Effective date:** 16 December 2026
 **Contact:** hamzaashergill@gmail.com
 
 Riposte is a Chrome extension that drafts replies to posts on X using the Anthropic Claude API. This
 policy describes exactly what it does with data. It is short because the extension does very little.
 
-## There is no Riposte server
+## The only Riposte server checks licences
 
-Riposte has no backend. The developer operates no servers, no database, and no analytics. No data of any
-kind is transmitted to the developer, and the developer cannot see your key, your settings, your posts, or
-your drafts.
+The developer runs one small server, used only to check a paid licence key. It runs no database and no
+analytics, and it never receives your Anthropic key, your settings, your posts, or your drafts.
+
+If you enter a licence key, the extension sends that key and a random identifier for this browser to
+`https://riposte-license.vercel.app`, when you activate and about once a week after. The server checks the
+key with Whop, which processes the purchase, and records the browser identifier against your purchase so a
+key can be used on up to 3 browsers. If you do not enter a key, nothing is sent to this server. Purchases
+are covered by [Whop's Privacy Policy](https://whop.com/privacy).
 
 ## What is stored, and where
 
@@ -37,7 +42,7 @@ When you request drafts, Riposte sends the following directly from your browser 
 - Up to three preceding posts in the same conversation, for context
 - Your writing samples and your chosen settings
 
-This is sent to Anthropic and to no one else. It is governed by
+Your posts, samples and settings are sent to Anthropic and to no one else. It is governed by
 [Anthropic's Privacy Policy](https://www.anthropic.com/legal/privacy) and, because you are using your own
 API key, by your own agreement with Anthropic. Requests made with an Anthropic API key are not used to
 train their models by default.
@@ -52,7 +57,7 @@ the reply in a fact. That happens on Anthropic's infrastructure, not in your bro
 - Riposte never posts, replies, likes, follows, or takes any action on your X account. It only ever places
   text into the reply box for you to review and send yourself.
 - No analytics, telemetry, crash reporting, advertising identifiers, or tracking of any kind.
-- No data is sold or shared with third parties. There are no third parties other than Anthropic.
+- No data is sold. The only third parties involved are Anthropic for drafting and Whop for purchases and licences.
 
 ## Permissions, and why each is needed
 
@@ -60,6 +65,7 @@ the reply in a fact. That happens on Anthropic's infrastructure, not in your bro
 |---|---|
 | `storage` | To save your key and settings on your device |
 | `https://api.anthropic.com/*` | To call the Claude API |
+| `https://riposte-license.vercel.app/*` | To check a paid licence key |
 | Content script on `x.com` and `twitter.com` | To read the post you select and place the draft into the reply box |
 
 Riposte requests no other host permissions. It cannot read any other site.
@@ -70,7 +76,7 @@ Riposte requests no other host permissions. It cannot read any other site.
 - Removing the extension from `chrome://extensions` permanently deletes everything it stored.
 - Revoke the API key itself in the [Anthropic Console](https://console.anthropic.com/settings/keys).
 
-Because the developer holds no data about you, there is nothing for the developer to delete on request.
+If you bought a licence, you can ask for the browser identifiers recorded against your purchase to be cleared.
 To ask a question about this policy, email the address at the top of this document.
 
 ## Changes
